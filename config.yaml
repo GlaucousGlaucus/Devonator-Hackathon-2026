@@ -1,0 +1,38 @@
+training:
+  epochs: 16
+  batch_size: 8
+  accum_steps: 1
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  num_workers: 2
+  val_split: 0.15
+  seed: 42
+
+dataset:
+  train_images: dataset/train_images
+  train_masks: dataset/train_masks
+  val_images: dataset/val_images
+  val_masks: dataset/val_masks
+
+model:
+  architecture: DeepLabV3Plus
+  encoder: resnet34
+  encoder_weights: imagenet
+  in_channels: 3
+  num_classes: 10
+
+paths:
+  save_model: model_weights/best_model.pth
+  results_dir: results
+
+falcon_id_mapping:
+  100: 0
+  200: 1
+  300: 2
+  500: 3
+  550: 4
+  600: 5
+  700: 6
+  800: 7
+  7100: 8
+  10000: 9
