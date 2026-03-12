@@ -6,6 +6,157 @@ Semantic segmentation assigns a **class label to every pixel in an image**, allo
 
 ---
 
+# Installation and Setup
+
+## 1. Clone the Repository
+
+Clone the project repository from GitHub.
+
+```bash
+git clone https://github.com/GlaucousGlaucus/Devonator-Hackathon-2026.git
+cd Devonator-Hackathon-2026
+```
+
+---
+
+# Environment Setup
+
+The project can be run using either **Python virtual environments** or **Anaconda environments**.
+
+Minimum recommended system requirements:
+
+- 8 GB RAM (16 GB recommended)
+- 20 GB free disk space
+- Python 3.11
+- CUDA-compatible GPU recommended for training
+
+---
+
+# Option 1 — Using Python Virtual Environment
+
+Create and activate a Python virtual environment.
+
+### Windows
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+Install the required dependencies.
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Option 2 — Using Anaconda / Miniconda
+
+If you prefer using Conda environments, follow these steps.
+
+Create a new environment:
+
+```bash
+conda create -n desert_segmentation python=3.10
+```
+
+Activate the environment:
+
+```bash
+conda activate desert_segmentation
+```
+
+Install project dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+# Running the Project
+
+After the environment is configured, the project can be executed using the training and testing scripts.
+
+## Train the Model
+
+```bash
+python train.py
+```
+
+This script will:
+
+- Load the dataset
+- Train the DeepLabV3+ segmentation model
+- Evaluate validation performance
+- Save the best model checkpoint
+
+The trained model will be stored in:
+
+```
+model_weights/
+```
+
+---
+
+## Test the Model
+
+```bash
+python test.py
+```
+
+This script will:
+
+- Load the trained model checkpoint
+- Run inference on validation images
+- Compute IoU metrics
+- Save predicted segmentation outputs
+
+Prediction results are saved in:
+
+```
+results/
+```
+
+---
+
+# Expected Outputs
+
+After running the pipeline, the following outputs will be generated:
+
+| Output | Description |
+|------|------|
+| model_weights/best_model.pth | Saved model checkpoint |
+| results/ | Predicted segmentation images |
+| Validation logs | IoU and training metrics |
+
+---
+
+# Dataset Classes
+
+| ID | Class |
+|----|------|
+| 100 | Trees |
+| 200 | Lush Bushes |
+| 300 | Dry Grass |
+| 500 | Dry Bushes |
+| 550 | Ground Clutter |
+| 600 | Flowers |
+| 700 | Logs |
+| 800 | Rocks |
+| 7100 | Landscape |
+| 10000 | Sky |
+
+These labels are internally remapped to **0-based indices** before training so they are compatible with PyTorch segmentation loss functions.
+
 # Project Overview
 
 The project includes:
